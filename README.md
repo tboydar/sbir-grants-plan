@@ -1,19 +1,16 @@
-# 🚀 台灣研究計畫 AI 撰寫神器 — SBIR + 國科會
+# 台灣研究計畫撰寫指南 | SBIR 與國科會
+
+> 這個分支在 [backtrue 的 SBIR 指南](https://github.com/backtrue/sbir-grants) 之外，新增[國科會專題研究計畫指南](nstc-grants/README.md)。第一次申請可先閱讀[入門說明](nstc-grants/quick_start/first_time_applicant.md)，再對照[提案範本](nstc-grants/templates/regular_research_proposal.md)和[送件檢核表](nstc-grants/checklists/submission_checklist.md)。申請資格、期限與經費規定請依當期官方公告確認。
 
 <div align="center">
 
 ![SBIR Skill](https://img.shields.io/badge/SBIR-Skill-brightgreen?style=for-the-badge)
 ![NSTC Skill](https://img.shields.io/badge/NSTC-Skill-blue?style=for-the-badge)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Files](https://img.shields.io/badge/Files-110+-blue.svg?style=for-the-badge)]()
-[![Words](https://img.shields.io/badge/Words-220K+-orange.svg?style=for-the-badge)]()
-[![Completion](https://img.shields.io/badge/Completion-99.5%25-success.svg?style=for-the-badge)]()
-[![FAQ](https://img.shields.io/badge/FAQ-150+-green.svg?style=for-the-badge)]()
-[![Tools](https://img.shields.io/badge/MCP_Tools-11-purple.svg?style=for-the-badge)]()
 
 **設計目標：協助您更快、更完整地完成 SBIR 與國科會計畫申請**
 
-[🎯 一鍵安裝](#-一鍵安裝) • [✨ 核心功能](#-核心功能) • [📝 自動生成計畫書](#-互動式計畫書生成器) • [📖 使用指南](#-使用指南) • [🌐 SaaS 網頁版](#-saas-網頁版) • [🎓 國科會計畫](#-國科會專題研究計畫-new)
+[🎯 一鍵安裝](#-一鍵安裝) • [✨ 核心功能](#-核心功能) • [📝 自動生成計畫書](#2-互動式計畫書生成器) • [📖 使用指南](#-使用指南) • [🌐 SaaS 網頁版](#-saas-網頁版) • [🎓 國科會計畫](#-國科會專題研究計畫-new)
 
 </div>
 
@@ -71,7 +68,7 @@ SaaS 前後端專案原始碼皆位於 `saas/` 資料夾內。
 | 🔑 **BYOK 金鑰** | 支援使用自己的 Claude / OpenAI / Gemini API Key |
 
 **技術架構**：Cloudflare Workers + D1 + R2 + Vectorize + AI + Queues  
-**完整部署文件**：👉 [SAAS.md](SAAS.md)
+**完整部署文件**：👉 [SAAS.md](sbir-grants/SAAS.md)
 
 ---
 
@@ -87,7 +84,7 @@ SaaS 前後端專案原始碼皆位於 `saas/` 資料夾內。
 | 📋 **委託案籌備中 (4)** | 基隆市（1/1 決標）、宜蘭縣（2/13 決標）、花蓮縣（招標中）、台南市（招標中） |
 | 📅 **待公告 (17)** | 所有其他縣市皆尚未發布 115 年度正式公告（包含桃園、新北、新竹縣市、台中、彰化、高雄等），往年多集中於 4-6 月 |
 
-更多詳細資訊：[地方型 SBIR 追蹤表](references/local_sbir_2026_tracker.md)
+更多詳細資訊：[地方型 SBIR 追蹤表](sbir-grants/references/local_sbir_2026_tracker.md)
 
 ### 🛠️ MCP Server 代碼修復（14 項）
 
@@ -133,7 +130,7 @@ SaaS 前後端專案原始碼皆位於 `saas/` 資料夾內。
 
 ```bash
 # 1. 下載專案
-cd ~/Documents && git clone https://github.com/backtrue/sbir-grants.git && cd sbir-grants
+cd ~/Documents && git clone https://github.com/tboydar/sbir-grants-plan.git && cd sbir-grants-plan/sbir-grants
 
 # 2. 執行安裝（自動配置所有東西）
 bash install-mac.sh
@@ -143,14 +140,14 @@ bash install-mac.sh
 
 ### Windows 用戶
 
-1. [下載 ZIP](https://github.com/backtrue/sbir-grants/archive/refs/heads/main.zip)
+1. [下載 ZIP](https://github.com/tboydar/sbir-grants-plan/archive/refs/heads/main.zip)
 2. 解壓縮到「文件」資料夾
-3. 雙擊 `install-windows.bat`
+3. 進入 `sbir-grants/` 子目錄，雙擊 `install-windows.bat`
 4. 重啟 Claude Desktop，完成！
 
 ### 不會用終端機？
 
-👉 看[完整圖文教學](INSTALLATION.md)（超級詳細，一步步教您）
+👉 看[完整圖文教學](sbir-grants/INSTALLATION.md)（超級詳細，一步步教您）
 
 ---
 
@@ -201,7 +198,7 @@ Claude：[自動搜尋 methodology_innovation.md]
 
 ---
 
-### 📝 2. 互動式計畫書生成器 ⭐ **超強功能**
+### 2. 互動式計畫書生成器
 
 **25 個問題，自動生成完整 12-15 頁計畫書！**
 
@@ -259,7 +256,7 @@ Claude：🎉 計畫書已生成！
 | 隨時修改答案 | ✅ | ⚠️ 需重新回答 |
 | 體驗 | 最佳 | 完整功能 |
 
-👉 查看[使用指南](proposal_generator/USAGE.md)
+👉 查看[使用指南](sbir-grants/proposal_generator/USAGE.md)
 
 ---
 
@@ -366,23 +363,23 @@ Claude：[使用 submission_checklist.md]
 
 ### 快速開始
 
-- 🚀 [第一次使用](FIRST_TIME_USE.md) - 4 個範例問題
-- 📖 [完整使用說明](HOW_TO_USE.md) - 詳細功能介紹
-- ✅ [確認安裝成功](VERIFICATION.md) - 測試方法
+- 🚀 [第一次使用](sbir-grants/FIRST_TIME_USE.md) - 4 個範例問題
+- 📖 [完整使用說明](sbir-grants/HOW_TO_USE.md) - 詳細功能介紹
+- ✅ [確認安裝成功](sbir-grants/VERIFICATION.md) - 測試方法
 
 ### 新手指南
 
-- 📚 [SBIR 新手入門](GETTING_STARTED.md) - 從零開始
-- ⚡ [10 分鐘資格檢查](quick_start/10min_eligibility_check.md)
-- 💡 [1 小時構想驗證](quick_start/1hour_idea_validation.md)
-- 🚀 [1 週計畫書衝刺](quick_start/1week_proposal_sprint.md)
+- 📚 [SBIR 新手入門](sbir-grants/GETTING_STARTED.md) - 從零開始
+- ⚡ [10 分鐘資格檢查](sbir-grants/quick_start/10min_eligibility_check.md)
+- 💡 [1 小時構想驗證](sbir-grants/quick_start/1hour_idea_validation.md)
+- 🚀 [1 週計畫書衝刺](sbir-grants/quick_start/1week_proposal_sprint.md)
 
 ### 進階資源
 
-- 📝 [方法論系列](references/) - 6 個完整框架
-- ❓ [FAQ 大全](FAQ.md) - 81 個常見問題
-- 📊 [案例研究](examples/case_studies/) - 成功 + 失敗案例
-- 📋 [範本庫](templates/) - Phase 1/2 範本
+- 📝 [方法論系列](sbir-grants/references/) - 6 個完整框架
+- ❓ [FAQ 大全](sbir-grants/FAQ.md) - 81 個常見問題
+- 📊 [案例研究](sbir-grants/examples/case_studies/) - 成功 + 失敗案例
+- 📋 [範本庫](sbir-grants/templates/) - Phase 1/2 範本
 
 ---
 
@@ -469,13 +466,13 @@ cd sbir-grants && git pull
 
 ## 🤝 貢獻
 
-歡迎貢獻！請查看 [CONTRIBUTING.md](CONTRIBUTING.md)
+歡迎貢獻！請查看 [CONTRIBUTING.md](sbir-grants/CONTRIBUTING.md)
 
 ---
 
 ## 📄 授權
 
-MIT License - 詳見 [LICENSE](LICENSE)
+MIT License - 詳見 [LICENSE](sbir-grants/LICENSE)
 
 ---
 
@@ -516,7 +513,7 @@ sbir-grants-plan/
 
 **讓 AI 協助您成功申請 SBIR 補助與國科會研究計畫**
 
-[⬇️ 立即下載](https://github.com/backtrue/sbir-grants/archive/refs/heads/main.zip) • [📖 SBIR 指南](sbir-grants/README.md) • [🎓 國科會指南](nstc-grants/README.md) • [💬 問題回報](https://github.com/backtrue/sbir-grants/issues)
+[⬇️ 立即下載](https://github.com/tboydar/sbir-grants-plan/archive/refs/heads/main.zip) • [📖 SBIR 指南](sbir-grants/README.md) • [🎓 國科會指南](nstc-grants/README.md) • [💬 問題回報](https://github.com/backtrue/sbir-grants/issues)
 
 ---
 
